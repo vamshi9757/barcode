@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CheckDigit Lab: Barcode &amp; Card Number Validator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#F8FAFC] text-[#0F172A] antialiased selection:bg-[#4F46E5]/15 selection:text-[#4F46E5]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <!-- Fallback loader so index.html also works directly in VS Code Live Server & Finder -->
+    <script data-live-server-fallback>
+      (function () {
+        var loaded = false;
+        function loadStandalone() {
+          if (loaded || window.__CHECKDIGIT_MOUNTED__) return;
+          var root = document.getElementById('root');
+          if (root && root.childElementCount > 0) return;
+          loaded = true;
+
+          var link = document.createElement('link');
+          link.rel = 'stylesheet';
+          link.href = './standalone/app.css';
+          document.head.appendChild(link);
+
+          var script = document.createElement('script');
+          script.src = './standalone/app.js';
+          document.body.appendChild(script);
+        }
+
+        window.addEventListener('DOMContentLoaded', function () {
+          setTimeout(loadStandalone, 120);
+        });
+        window.addEventListener('load', function () {
+          setTimeout(loadStandalone, 50);
+        });
+      })();
+    </script>
+  </body>
+</html>
